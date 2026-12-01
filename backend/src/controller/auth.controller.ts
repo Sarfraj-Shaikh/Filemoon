@@ -86,7 +86,7 @@ export const login = async (req: Request, res: Response) => {
         // SET TOKEN COOKIE
         res.cookie("token", token, {
             httpOnly: true,
-            secure: false,
+            secure: true,
             sameSite: "none",
             maxAge: cookieExpiry,
             path: "/",
