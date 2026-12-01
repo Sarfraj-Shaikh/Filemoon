@@ -46,8 +46,8 @@ const Navbar = () => {
             setLogoutLoading(true);
 
             const { data } = await api.get("/auth/logout");
-            console.log(data.message);
             navigate("/");
+            console.log(data.message);
 
         } catch (err: unknown) {
 
