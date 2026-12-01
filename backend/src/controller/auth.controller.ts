@@ -86,8 +86,9 @@ export const login = async (req: Request, res: Response) => {
         // SET TOKEN COOKIE
         res.cookie("token", token, {
             httpOnly: true,
-            maxAge: cookieExpiry,
             secure: false,
+            sameSite: "none",
+            maxAge: cookieExpiry,
             path: "/",
         });
 
@@ -155,7 +156,7 @@ export const logout = async (req: Request, res: Response) => {
     try {
 
         res.clearCookie("token");
-        
+
         return res.status(200).json({
             success: true,
             message: "Logout Success",

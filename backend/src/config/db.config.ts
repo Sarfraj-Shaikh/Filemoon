@@ -14,7 +14,7 @@ const connectDB = async () => {
             return;
         };
 
-        await mongoose.connect(`${process.env.DB_URI}/filemoon`);
+        await mongoose.connect(`${process.env.DB_URI}`);
         console.log(`DB CONNECTED SUCCESSFUL`);
 
     } catch (err: unknown) {
